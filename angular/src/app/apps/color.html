@@ -1,0 +1,21 @@
+<app-frame [app]="app">
+  <section
+    aria-label="Painel de cor"
+    [attr.data-color]="color().id"
+    class="flex min-h-72 flex-col items-center justify-center gap-6 rounded-3xl border border-line px-6 py-12 text-center"
+    [style.background-color]="color().background"
+    [style.color]="color().foreground"
+  >
+    <p class="text-sm font-semibold tracking-[0.16em] uppercase">Cor atual</p>
+    <p data-testid="color-name" class="font-serif text-5xl tracking-tight">{{ color().name }}</p>
+    <button
+      type="button"
+      class="rounded-full px-6 py-3 text-base font-semibold"
+      [style.background-color]="color().foreground"
+      [style.color]="color().background"
+      (click)="next()"
+    >
+      Trocar cor
+    </button>
+  </section>
+</app-frame>

@@ -1,0 +1,45 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/source-sans-3';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Source Sans 3 Variable', 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Fraunces Variable', Fraunces, ui-serif, Georgia, 'Times New Roman', serif;
+  --color-paper: #f3efe6;
+  --color-ink: #1c1915;
+  --color-muted: #5e584e;
+  --color-line: #e3d9cc;
+  --color-card: #fffdf8;
+  --color-accent: #0c6b52;
+  --color-accent-soft: #e5f4ee;
+  --color-danger: #b42318;
+  --color-clock: #1f6b56;
+  --color-clock-face: #d7efe4;
+  --color-clock-edge: #f4fbf7;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(1100px 480px at 0% -10%, #e5f3ec 0%, transparent 55%),
+      radial-gradient(800px 420px at 100% 0%, #f8e7d4 0%, transparent 48%);
+    background-attachment: fixed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
