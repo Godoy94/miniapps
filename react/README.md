@@ -1,6 +1,8 @@
-# Miniapps
+# Miniapps — React
 
-Um único aplicativo em React com os cinco projetos pequenos do [Gustavo Godoy](https://github.com/Godoy94). Cada um virou uma rota, com a mesma navegação, a mesma tipografia e os mesmos cuidados de teclado e leitor de tela.
+Esta pasta é a versão em React do monorepo. O [README da raiz](../README.md) explica as três versões (React, Angular e Vue) e como rodar cada uma.
+
+Os cinco projetos pequenos do [Gustavo Godoy](https://github.com/Godoy94) viram rotas, com a mesma navegação, a mesma tipografia e os mesmos cuidados de teclado e leitor de tela.
 
 A ideia de cada mini-app continua a do repositório de origem. A reescrita troca o JavaScript solto por componentes e hooks, corrige o que estava quebrado e deixa tudo utilizável no celular.
 
@@ -73,7 +75,7 @@ Página inicial no desktop e no celular:
 
 ## Como executar
 
-Requisitos: Node.js 22 ou mais recente.
+Requisitos: Node.js 22.22 ou mais recente. Os comandos abaixo rodam dentro desta pasta (`react/`).
 
 ```bash
 npm install
