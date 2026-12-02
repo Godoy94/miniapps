@@ -1,105 +1,72 @@
 # Miniapps
 
-Um único aplicativo em React com os cinco projetos pequenos do [Gustavo Godoy](https://github.com/Godoy94). Cada um virou uma rota, com a mesma navegação, a mesma tipografia e os mesmos cuidados de teclado e leitor de tela.
+[![CI](https://github.com/Godoy94/miniapps/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/miniapps/actions/workflows/ci.yml)
 
-A ideia de cada mini-app continua a do repositório de origem. A reescrita troca o JavaScript solto por componentes e hooks, corrige o que estava quebrado e deixa tudo utilizável no celular.
+Os cinco mini-apps do [Gustavo Godoy](https://github.com/Godoy94) — contador, relógio, calculadora, troca de cor e lista de tarefas — escritos três vezes, uma em cada framework. A ideia, o texto, as rotas e o visual são os mesmos. O que muda é a ferramenta.
 
-## Mini-apps
+Cada um nasceu como uma página solta em HTML e JavaScript. A primeira reunião foi a versão em React. Este repositório guarda essa versão e as equivalentes em Angular e Vue, para o mesmo conjunto existir nos três.
 
-### Contador
+## O que cada mini-app faz
 
-Soma, subtrai e zera. O número fica verde acima de zero e vermelho abaixo.
+- **Contador.** Soma, subtrai e zera. Acima de zero o número fica verde; abaixo, vermelho.
+- **Relógio.** Horas, minutos e segundos no fuso de Brasília, com a data por extenso.
+- **Calculadora.** As quatro operações, vírgula, apagar o último dígito e limpar. Dá para usar os botões ou o teclado. Dividir por zero mostra um aviso, em vez de um infinito.
+- **Trocar cor.** Um botão troca o painel entre oito cores. O nome aparece na tela e o texto muda de claro para escuro para continuar legível. A cor atual não se repete no clique seguinte.
+- **Lista de tarefas.** Campo para digitar, botão para adicionar e lista numerada. Texto vazio ou só com espaços é ignorado. Dá para marcar como concluída, remover, e a lista fica salva neste navegador.
 
-- Origem: [Godoy94/simple-counter](https://github.com/Godoy94/simple-counter) e [Godoy94/CounterSimple](https://github.com/Godoy94/CounterSimple)
-- Versão publicada do original: [simple-counter-kohl.vercel.app](https://simple-counter-kohl.vercel.app)
-- O que entrou na reescrita: a cor do número. No `simple-counter` havia uma função `colors()`, mas ela só escrevia no console e só era chamada no decremento. O `CounterSimple` é o modelo inicial do Create React App, sem a lógica do contador — a interação veio do `simple-counter`.
+A história de cada repositório de origem, com os links, está no [README da versão React](react/README.md).
 
-![Contador com o valor em verde depois de aumentar](docs/screenshots/contador.png)
+![Página inicial](react/docs/screenshots/inicio-desktop.png)
 
-### Relógio
+## As três pastas
 
-Horas, minutos e segundos no horário de Brasília, com a data por extenso.
+| Pasta | O que tem |
+| --- | --- |
+| [`react/`](react/) | React 19, Vite, TypeScript, Tailwind CSS 4, React Router e Vitest |
+| [`angular/`](angular/) | Angular 22, componentes standalone, sem Zone.js, Tailwind CSS 4 e Vitest |
+| [`vue/`](vue/) | Vue 3, Vite, TypeScript, Vue Router, Tailwind CSS 4 e Vitest |
 
-- Origem: [Godoy94/clockBasic](https://github.com/Godoy94/clockBasic)
-- Versão publicada do original: [clock-basic.vercel.app](https://clock-basic.vercel.app)
-- O que entrou na reescrita: o fuso `America/Sao_Paulo`. O original usava `Date#getHours()` do computador de quem abria a página, embora o título dissesse “Horário de Brasília”.
+Cada pasta é um projeto completo, com o próprio `package.json`. Não precisa instalar a raiz: entre na pasta da versão que você quer ver.
 
-![Relógio com horas, minutos e segundos](docs/screenshots/relogio.png)
+## Como rodar
 
-### Calculadora
-
-As quatro operações, vírgula, apagar o último dígito e limpar. Dá para usar os botões ou o teclado.
-
-- Origem: [Godoy94/pureJSCalculator](https://github.com/Godoy94/pureJSCalculator) e [Godoy94/appCalculator](https://github.com/Godoy94/appCalculator)
-- O que entrou na reescrita: as duas calculadoras viraram uma. Do `pureJSCalculator` ficaram os dígitos, as quatro operações, o apagar (`<=`) e o igual. Do `appCalculator` ficaram a vírgula, o AC e o encadeamento (o resultado parcial entra na operação seguinte). O cálculo é aritmético direto — o `appCalculator` usava `eval`. Divisão por zero mostra um aviso em vez de `Infinity`.
-
-![Calculadora com o resultado de uma soma](docs/screenshots/calculadora.png)
-
-### Trocar cor
-
-Um botão troca o painel entre oito cores: amarelo, vermelho, laranja, verde, rosa, azul, branco e roxo. O nome da cor aparece na tela e o texto troca de claro para escuro para continuar legível.
-
-- Origem: [Godoy94/changeColor](https://github.com/Godoy94/changeColor)
-- Versão publicada do original: [change-color-three.vercel.app](https://change-color-three.vercel.app)
-- O que entrou na reescrita: a troca fica no painel do mini-app, não no `body` da página inteira, para não vazar para as outras rotas. A cor atual não se repete no clique seguinte.
-
-![Painel de cor depois de trocar](docs/screenshots/trocar-cor.png)
-
-### Lista de tarefas simples
-
-Campo “Digite a tarefa”, botão para adicionar e lista numerada. Texto vazio ou só com espaços é ignorado.
-
-- Origem: [Godoy94/todoListVanilla](https://github.com/Godoy94/todoListVanilla)
-- O que entrou na reescrita: marcar como concluída, remover um item e guardar a lista neste navegador (`localStorage`, chave `miniapps.tarefas:v1`). O original só acrescentava `<li>`.
-
-![Lista com uma tarefa adicionada](docs/screenshots/tarefas.png)
-
-## Capturas de tela
-
-Página inicial no desktop e no celular:
-
-![Página inicial no desktop](docs/screenshots/inicio-desktop.png)
-
-![Página inicial no celular](docs/screenshots/inicio-mobile.png)
-
-## Stack
-
-- [Vite](https://vite.dev/)
-- [React](https://react.dev/) 19
-- [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/) 4
-- [React Router](https://reactrouter.com/) 7
-- [Vitest](https://vitest.dev/) e [Testing Library](https://testing-library.com/)
-
-## Como executar
-
-Requisitos: Node.js 22 ou mais recente.
+Requisito: Node.js 22.23 ou mais recente. O Angular desta safra pede pelo menos 22.22.
 
 ```bash
+cd react
 npm install
 npm run dev
 ```
 
-Abre em `http://localhost:5173`.
+Troque `react` por `angular` ou `vue`. O endereço local aparece no terminal. Em geral o React abre em `http://localhost:5173`, o Vue na porta seguinte se a 5173 estiver ocupada, e o Angular em `http://localhost:4200`.
+
+Para gerar o build e rodar os testes, na mesma pasta:
 
 ```bash
 npm test
 npm run build
-npm run preview
 ```
 
-`npm test` roda a suíte uma vez. `npm run build` checa os tipos e gera a pasta `dist`.
+`npm test` executa a suíte uma vez e termina. `npm run build` confere os tipos e escreve a pasta `dist` (no Angular, o site fica em `dist/angular/browser`).
 
-## Publicar na Vercel
+Os testes cobrem a lógica e a tela de cada mini-app, inclusive os casos chatos: divisão por zero, vírgula repetida, texto vazio na lista, cor que não pode se repetir, e o horário de Brasília perto da meia-noite.
 
-O projeto é uma SPA. O arquivo `vercel.json` reescreve qualquer caminho para `index.html`, então rotas como `/relogio` continuam funcionando depois do refresh.
+## Integração contínua
 
-1. Importe o repositório na Vercel.
-2. A Vercel detecta o Vite sozinha (comando `npm run build`, pasta `dist`).
-3. Faça o deploy.
+O workflow [CI](https://github.com/Godoy94/miniapps/actions/workflows/ci.yml) instala, compila e testa as três versões em todo push na `main` e em todo pull request.
 
-Não há variáveis de ambiente.
+## Capturas
 
-## Link ao vivo
+O desenho é o mesmo nas três. As imagens foram feitas na versão React.
 
-> **Em breve.** Depois do deploy, substitua esta linha pela URL da Vercel, por exemplo `https://miniapps-godoy94.vercel.app`.
+![Contador](react/docs/screenshots/contador.png)
+
+![Relógio](react/docs/screenshots/relogio.png)
+
+![Calculadora](react/docs/screenshots/calculadora.png)
+
+![Trocar cor](react/docs/screenshots/trocar-cor.png)
+
+![Lista de tarefas](react/docs/screenshots/tarefas.png)
+
+![Página inicial no celular](react/docs/screenshots/inicio-mobile.png)

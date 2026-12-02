@@ -1,0 +1,9 @@
+<a
+  [routerLink]="to()"
+  routerLinkActive
+  #link="routerLinkActive"
+  [routerLinkActiveOptions]="{ exact: exact() }"
+  [class]="link.isActive ? active : idle"
+>
+  <ng-content />
+</a>

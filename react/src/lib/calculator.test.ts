@@ -52,6 +52,14 @@ describe('calculadora', () => {
     expect(state.display).toBe('0')
   })
 
+  it('trava o visor depois da divisão por zero até limpar ou apagar', () => {
+    const broken = press('1/0=')
+    expect(inputDigit(broken, '5')).toBe(broken)
+    expect(backspace(broken).error).toBeNull()
+    expect(backspace(broken).display).toBe('0')
+    expect(clearCalculator().error).toBeNull()
+  })
+
   it('apaga o último dígito e limpa tudo', () => {
     expect(press('123<').display).toBe('12')
     expect(press('123<').fresh).toBe(false)

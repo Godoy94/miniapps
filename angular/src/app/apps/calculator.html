@@ -1,0 +1,147 @@
+<app-frame [app]="app">
+  <section aria-label="Calculadora" class="rounded-3xl border border-line bg-card p-4 sm:p-5">
+    <p class="mb-3 text-sm text-muted">Também funciona com o teclado numérico.</p>
+    <div class="rounded-2xl bg-ink px-4 py-3 text-right text-paper">
+      <p class="min-h-5 text-sm text-paper/70" aria-hidden="true">{{ expression() || '\u00a0' }}</p>
+      <p role="status" aria-live="polite" class="font-serif text-4xl break-all tabular-nums">
+        {{ shown() }}
+      </p>
+    </div>
+    <div class="mt-3 grid grid-cols-4 gap-2">
+      <button
+        type="button"
+        aria-label="Limpar"
+        class="col-span-2 h-14 rounded-2xl bg-paper text-xl font-semibold text-danger hover:bg-line/70"
+        (click)="clear()"
+      >
+        AC
+      </button>
+      <button
+        type="button"
+        aria-label="Apagar último dígito"
+        class="h-14 rounded-2xl bg-paper text-xl font-semibold text-danger hover:bg-line/70"
+        (click)="erase()"
+      >
+        ←
+      </button>
+      <button
+        type="button"
+        aria-label="Dividir"
+        class="h-14 rounded-2xl bg-ink text-xl font-semibold text-paper hover:bg-accent"
+        (click)="operator('÷')"
+      >
+        ÷
+      </button>
+      <button
+        type="button"
+        class="h-14 rounded-2xl bg-paper text-xl font-semibold text-ink hover:bg-line/70"
+        (click)="digit('7')"
+      >
+        7
+      </button>
+      <button
+        type="button"
+        class="h-14 rounded-2xl bg-paper text-xl font-semibold text-ink hover:bg-line/70"
+        (click)="digit('8')"
+      >
+        8
+      </button>
+      <button
+        type="button"
+        class="h-14 rounded-2xl bg-paper text-xl font-semibold text-ink hover:bg-line/70"
+        (click)="digit('9')"
+      >
+        9
+      </button>
+      <button
+        type="button"
+        aria-label="Multiplicar"
+        class="h-14 rounded-2xl bg-ink text-xl font-semibold text-paper hover:bg-accent"
+        (click)="operator('×')"
+      >
+        ×
+      </button>
+      <button
+        type="button"
+        class="h-14 rounded-2xl bg-paper text-xl font-semibold text-ink hover:bg-line/70"
+        (click)="digit('4')"
+      >
+        4
+      </button>
+      <button
+        type="button"
+        class="h-14 rounded-2xl bg-paper text-xl font-semibold text-ink hover:bg-line/70"
+        (click)="digit('5')"
+      >
+        5
+      </button>
+      <button
+        type="button"
+        class="h-14 rounded-2xl bg-paper text-xl font-semibold text-ink hover:bg-line/70"
+        (click)="digit('6')"
+      >
+        6
+      </button>
+      <button
+        type="button"
+        aria-label="Subtrair"
+        class="h-14 rounded-2xl bg-ink text-xl font-semibold text-paper hover:bg-accent"
+        (click)="operator('−')"
+      >
+        −
+      </button>
+      <button
+        type="button"
+        class="h-14 rounded-2xl bg-paper text-xl font-semibold text-ink hover:bg-line/70"
+        (click)="digit('1')"
+      >
+        1
+      </button>
+      <button
+        type="button"
+        class="h-14 rounded-2xl bg-paper text-xl font-semibold text-ink hover:bg-line/70"
+        (click)="digit('2')"
+      >
+        2
+      </button>
+      <button
+        type="button"
+        class="h-14 rounded-2xl bg-paper text-xl font-semibold text-ink hover:bg-line/70"
+        (click)="digit('3')"
+      >
+        3
+      </button>
+      <button
+        type="button"
+        aria-label="Somar"
+        class="h-14 rounded-2xl bg-ink text-xl font-semibold text-paper hover:bg-accent"
+        (click)="operator('+')"
+      >
+        +
+      </button>
+      <button
+        type="button"
+        class="col-span-2 h-14 rounded-2xl bg-paper text-xl font-semibold text-ink hover:bg-line/70"
+        (click)="digit('0')"
+      >
+        0
+      </button>
+      <button
+        type="button"
+        aria-label="Vírgula"
+        class="h-14 rounded-2xl bg-paper text-xl font-semibold text-ink hover:bg-line/70"
+        (click)="decimal()"
+      >
+        ,
+      </button>
+      <button
+        type="button"
+        aria-label="Igual"
+        class="h-14 rounded-2xl bg-accent text-xl font-semibold text-paper hover:bg-ink"
+        (click)="equals()"
+      >
+        =
+      </button>
+    </div>
+  </section>
+</app-frame>

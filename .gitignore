@@ -1,8 +1,11 @@
 node_modules
 dist
+dist-ssr
 .DS_Store
 *.local
 .vite
+.angular
 coverage
 playwright-report
 test-results
+*.tsbuildinfo

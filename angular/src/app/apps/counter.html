@@ -1,0 +1,39 @@
+<app-frame [app]="app">
+  <section
+    class="rounded-3xl border border-line bg-card px-4 py-10 text-center shadow-[0_1px_0_rgba(28,25,21,0.04)]"
+  >
+    <p class="text-sm font-semibold tracking-[0.14em] text-muted uppercase">Valor</p>
+    <p
+      data-testid="contador"
+      [attr.data-sign]="sign()"
+      aria-live="polite"
+      aria-atomic="true"
+      [class]="numberClass()"
+    >
+      {{ count() }}
+    </p>
+    <div class="mx-auto mt-8 grid max-w-md grid-cols-3 gap-2">
+      <button
+        type="button"
+        class="rounded-full border border-line bg-paper px-3 py-3 text-base font-semibold hover:border-ink"
+        (click)="decrease()"
+      >
+        Diminuir
+      </button>
+      <button
+        type="button"
+        class="rounded-full border border-line bg-paper px-3 py-3 text-base font-semibold hover:border-ink"
+        (click)="reset()"
+      >
+        Zerar
+      </button>
+      <button
+        type="button"
+        class="rounded-full bg-ink px-3 py-3 text-base font-semibold text-paper hover:bg-accent"
+        (click)="increase()"
+      >
+        Aumentar
+      </button>
+    </div>
+  </section>
+</app-frame>

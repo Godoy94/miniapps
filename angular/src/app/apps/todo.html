@@ -1,0 +1,61 @@
+<app-frame [app]="app">
+  <section class="rounded-3xl border border-line bg-card p-4 sm:p-6">
+    <form class="flex flex-col gap-3 sm:flex-row" (submit)="onSubmit($event)">
+      <div class="flex-1">
+        <label [attr.for]="inputId" class="text-sm font-semibold">Nova tarefa</label>
+        <input
+          [id]="inputId"
+          [value]="draft()"
+          (input)="onDraft($event)"
+          placeholder="Digite a tarefa"
+          class="mt-1 w-full rounded-2xl border border-line bg-paper px-4 py-3 text-base outline-none"
+          autocomplete="off"
+        />
+      </div>
+      <button
+        type="submit"
+        class="rounded-2xl bg-accent px-5 py-3 text-base font-semibold text-paper sm:mt-6"
+      >
+        Adicionar tarefa
+      </button>
+    </form>
+    <p class="mt-4 text-sm text-muted" aria-live="polite">{{ summary() }}</p>
+    @if (tasks().length === 0) {
+      <p class="mt-6 rounded-2xl bg-paper px-4 py-6 text-center text-muted">
+        Nenhuma tarefa por enquanto.
+      </p>
+    } @else {
+      <ol class="mt-4 flex list-decimal flex-col gap-2 pl-5">
+        @for (task of tasks(); track task.id) {
+          <li class="rounded-2xl bg-paper px-3 py-2 marker:text-muted">
+            <div class="flex items-start gap-3">
+              <input
+                [id]="inputId + '-' + task.id"
+                type="checkbox"
+                class="mt-1 h-4 w-4 accent-accent"
+                [checked]="task.done"
+                (change)="toggle(task.id)"
+              />
+              <label
+                [attr.for]="inputId + '-' + task.id"
+                class="flex-1 pt-0.5 break-words"
+                [class.text-muted]="task.done"
+                [class.line-through]="task.done"
+              >
+                {{ task.text }}
+              </label>
+              <button
+                type="button"
+                class="rounded-full px-2 py-1 text-sm font-semibold text-danger hover:bg-card"
+                [attr.aria-label]="'Remover ' + task.text"
+                (click)="remove(task.id)"
+              >
+                Remover
+              </button>
+            </div>
+          </li>
+        }
+      </ol>
+    }
+  </section>
+</app-frame>
